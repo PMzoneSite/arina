@@ -1,0 +1,765 @@
+/* 
+ * SHARP Barbershop Admin Panel - OPTIMIZED CSS v3.1
+ * Исправленная версия с правильным позиционированием и иконками
+ */
+
+/* ===========================================
+   CSS CUSTOM PROPERTIES (базовые)
+============================================= */
+:root {
+    /* Основные цвета SHARP */
+    --sharp-green: #1db954;
+    --sharp-dark: #0a0a0a;
+    --sharp-gray: #1a1a1a;
+    --sharp-light: #f8f9fa;
+    
+    /* Дополнительные оттенки */
+    --sharp-green-light: rgba(29, 185, 84, 0.15);
+    --sharp-green-hover: rgba(29, 185, 84, 0.25);
+    --sharp-overlay: rgba(255, 255, 255, 0.05);
+    --sharp-border: rgba(255, 255, 255, 0.1);
+    
+    /* Статусные цвета */
+    --color-pending: #ffc107;
+    --color-confirmed: #1db954;
+    --color-completed: #0d6efd;
+    --color-cancelled: #dc3545;
+}
+
+/* ===========================================
+   БАЗОВЫЕ СТИЛИ (исправленные)
+============================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--sharp-dark);
+    color: var(--sharp-light);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Bootstrap-совместимость */
+.container-fluid {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* ===========================================
+   НАВИГАЦИЯ (исправленная)
+============================================= */
+.navbar-sharp {
+    background-color: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(29, 185, 84, 0.2);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    padding: 0.75rem 1rem;
+    position: relative;
+    z-index: 1000;
+}
+
+.brand-sharp {
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.brand-sharp .text-success {
+    color: var(--sharp-green) !important;
+}
+
+/* ===========================================
+   САЙДБАР (исправленный - работает с Bootstrap grid)
+============================================= */
+.sidebar {
+    background-color: var(--sharp-gray);
+    min-height: 100vh;
+    border-right: 1px solid var(--sharp-border);
+    padding: 0 !important;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* Контейнер сайдбара */
+.sidebar .d-flex {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1rem;
+}
+
+.sidebar-nav {
+    flex: 1;
+}
+
+.sidebar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-nav .nav-link i {
+    width: 24px;
+    text-align: center;
+    margin-right: 0.75rem;
+    font-size: 1.1rem;
+}
+
+.sidebar-nav .nav-link:hover {
+    color: var(--sharp-green);
+    background-color: rgba(29, 185, 84, 0.1);
+    transform: translateX(5px);
+}
+
+.sidebar-nav .nav-link.active {
+    color: white;
+    background-color: rgba(29, 185, 84, 0.2);
+    border-left: 3px solid var(--sharp-green);
+}
+
+/* Footer сайдбара */
+.sidebar .border-top {
+    border-top: 1px solid var(--sharp-border) !important;
+    padding-top: 1rem;
+    margin-top: auto;
+}
+
+/* ===========================================
+   ОСНОВНОЙ КОНТЕНТ (исправленный)
+============================================= */
+.content-area {
+    padding: 2rem;
+    background-color: var(--sharp-dark);
+    min-height: 100vh;
+}
+
+/* Заголовок страницы */
+.content-header {
+    margin-bottom: 2rem;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.95rem;
+}
+
+/* ===========================================
+   КАРТОЧКИ СТАТИСТИКИ (работает с Bootstrap grid)
+============================================= */
+.stat-card {
+    background: linear-gradient(145deg, var(--sharp-gray), #0f0f0f);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    transition: all 0.3s;
+    height: 100%;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    border-color: rgba(29, 185, 84, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    background-color: rgba(29, 185, 84, 0.1);
+    color: var(--sharp-green);
+}
+
+.stat-number {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #ffffff, var(--sharp-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    color: #8e8e93;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ===========================================
+   ФИЛЬТРЫ (исправленные)
+============================================= */
+.filter-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ===========================================
+   ФОРМЫ (исправленные)
+============================================= */
+.form-control-sharp {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+}
+
+.form-control-sharp:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--sharp-green);
+    box-shadow: 0 0 0 0.25rem rgba(29, 185, 84, 0.25);
+    color: white;
+    outline: none;
+}
+
+/* Bootstrap-совместимость форм */
+.form-select {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.form-select:focus {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--sharp-green);
+    box-shadow: 0 0 0 0.25rem rgba(29, 185, 84, 0.25);
+    color: white;
+}
+
+/* ===========================================
+   ТАБЛИЦЫ (исправленные - работают правильно)
+============================================= */
+.table-container {
+    background: var(--sharp-gray);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 2rem;
+}
+
+.table-sharp {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: transparent;
+    margin-bottom: 0;
+}
+
+.table-sharp thead th {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--sharp-green);
+    font-weight: 600;
+    padding: 1rem;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    text-align: left;
+}
+
+.table-sharp tbody td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.9);
+    vertical-align: middle;
+}
+
+.table-sharp tbody tr:hover {
+    background-color: rgba(29, 185, 84, 0.05);
+}
+
+.table-sharp tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Для таблиц внутри карточек */
+.card .table-sharp {
+    margin-bottom: 0;
+}
+
+.card .table-sharp thead th {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ===========================================
+   БЕЙДЖИ (исправленные)
+============================================= */
+.badge {
+    font-weight: 500;
+    padding: 0.4em 0.8em;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* Статусы записей */
+.badge-pending {
+    background-color: rgba(255, 193, 7, 0.15);
+    color: var(--color-pending);
+}
+
+.badge-confirmed {
+    background-color: rgba(29, 185, 84, 0.15);
+    color: var(--color-confirmed);
+}
+
+.badge-completed {
+    background-color: rgba(13, 110, 253, 0.15);
+    color: var(--color-completed);
+}
+
+.badge-cancelled {
+    background-color: rgba(220, 53, 69, 0.15);
+    color: var(--color-cancelled);
+}
+
+/* Уровни барберов */
+.badge-barber {
+    background-color: rgba(13, 110, 253, 0.15);
+    color: #0d6efd;
+}
+
+.badge-top {
+    background-color: rgba(255, 193, 7, 0.15);
+    color: #ffc107;
+}
+
+.badge-brand {
+    background-color: rgba(29, 185, 84, 0.15);
+    color: var(--sharp-green);
+}
+
+.badge-active {
+    background-color: rgba(29, 185, 84, 0.15);
+    color: var(--sharp-green);
+}
+
+.badge-inactive {
+    background-color: rgba(108, 117, 125, 0.15);
+    color: #6c757d;
+}
+
+/* Клиенты */
+.client-new {
+    background-color: rgba(13, 202, 240, 0.15);
+    color: #0dc5f0;
+}
+
+.client-regular {
+    background-color: rgba(29, 185, 84, 0.15);
+    color: var(--sharp-green);
+}
+
+.client-vip {
+    background: linear-gradient(135deg, rgba(255,193,7,0.2), rgba(255,152,0,0.2));
+    color: #ffc107;
+}
+
+/* График */
+.shift-active {
+    background-color: rgba(29, 185, 84, 0.15);
+    color: var(--sharp-green);
+}
+
+.shift-off {
+    background-color: rgba(108, 117, 125, 0.15);
+    color: #6c757d;
+}
+
+/* ===========================================
+   АВАТАРЫ (исправленные)
+============================================= */
+.barber-avatar, .client-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-right: 1rem;
+}
+
+.barber-avatar {
+    background: linear-gradient(135deg, #0d6efd, #0a58ca);
+    color: white;
+}
+
+.client-avatar {
+    background: linear-gradient(135deg, var(--sharp-green), #179c46);
+    color: white;
+}
+
+/* ===========================================
+   КНОПКИ (исправленные)
+============================================= */
+.btn {
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-success {
+    background-color: var(--sharp-green);
+    border-color: var(--sharp-green);
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #179c46;
+    border-color: #179c46;
+    transform: translateY(-2px);
+}
+
+.btn-outline-success {
+    background-color: transparent;
+    border-color: var(--sharp-green);
+    color: var(--sharp-green);
+}
+
+.btn-outline-success:hover {
+    background-color: var(--sharp-green);
+    border-color: var(--sharp-green);
+    color: white;
+}
+
+.btn-outline-light {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--sharp-light);
+}
+
+.btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-outline-secondary {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.btn-outline-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+/* Кнопки действий */
+.btn-action {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    margin-right: 0.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-action:hover {
+    background: rgba(29, 185, 84, 0.1);
+    color: var(--sharp-green);
+    border-color: var(--sharp-green);
+    transform: translateY(-2px);
+}
+
+/* ===========================================
+   МОДАЛЬНЫЕ ОКНА (исправленные)
+============================================= */
+.modal-content {
+    background-color: var(--sharp-gray);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--sharp-light);
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+}
+
+.modal-title {
+    color: var(--sharp-light);
+    font-weight: 600;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+}
+
+.btn-close-white {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* ===========================================
+   КАРТОЧКИ BOOTSTRAP (стилизация)
+============================================= */
+.card {
+    background-color: var(--sharp-gray);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--sharp-light);
+}
+
+.card-header {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.25rem 1.5rem;
+}
+
+.card-title {
+    color: var(--sharp-light);
+    margin-bottom: 0;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* ===========================================
+   ТЕКСТ И ТИПОГРАФИЯ
+============================================= */
+.text-gradient {
+    background: linear-gradient(135deg, #ffffff, var(--sharp-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-muted {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ===========================================
+   ИКОНКИ BOOTSTRAP (обеспечиваем отображение)
+============================================= */
+.bi {
+    display: inline-block;
+    vertical-align: -0.125em;
+    font-size: 1em;
+}
+
+/* ===========================================
+   УТИЛИТНЫЕ КЛАССЫ (дополнение к Bootstrap)
+============================================= */
+.bg-success-subtle {
+    background-color: rgba(29, 185, 84, 0.15) !important;
+}
+
+.bg-secondary-subtle {
+    background-color: rgba(108, 117, 125, 0.15) !important;
+}
+
+.bg-transparent {
+    background-color: transparent !important;
+}
+
+.bg-opacity-10 {
+    --bs-bg-opacity: 0.1;
+}
+
+.bg-opacity-25 {
+    --bs-bg-opacity: 0.25;
+}
+
+.opacity-75 {
+    opacity: 0.75 !important;
+}
+
+/* ===========================================
+   АДАПТИВНОСТЬ (исправленная)
+============================================= */
+
+/* Планшеты (768px - 1024px) */
+@media (max-width: 1024px) {
+    .content-area {
+        padding: 1.5rem;
+    }
+    
+    .stat-number {
+        font-size: 1.8rem;
+    }
+    
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+    }
+}
+
+/* Мобильные устройства (до 768px) */
+@media (max-width: 768px) {
+    .content-area {
+        padding: 1rem;
+    }
+    
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -280px;
+        z-index: 1050;
+        transition: transform 0.3s ease;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        height: 100vh;
+    }
+    
+    .sidebar.active {
+        transform: translateX(280px);
+    }
+    
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1049;
+    }
+    
+    .sidebar-overlay.active {
+        display: block;
+    }
+    
+    .stat-number {
+        font-size: 1.6rem;
+    }
+    
+    .badge {
+        font-size: 0.75rem;
+        padding: 0.3em 0.6em;
+    }
+    
+    .table-container {
+        border-radius: 8px;
+        overflow-x: auto;
+    }
+    
+    .table-sharp {
+        min-width: 800px;
+    }
+}
+
+/* Маленькие мобильные (до 480px) */
+@media (max-width: 480px) {
+    .content-area {
+        padding: 0.75rem;
+    }
+    
+    .stat-card {
+        padding: 1rem;
+    }
+    
+    .stat-number {
+        font-size: 1.4rem;
+    }
+    
+    .btn-action {
+        width: 32px;
+        height: 32px;
+        font-size: 0.875rem;
+    }
+    
+    .navbar-sharp {
+        padding: 0.5rem;
+    }
+}
+
+/* ===========================================
+   ДОПОЛНИТЕЛЬНЫЕ ЭФФЕКТЫ
+============================================= */
+
+/* Анимация появления */
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Кастомный скроллбар */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--sharp-gray);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--sharp-green);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #179c46;
+}
+
+/* Выделение текста */
+::selection {
+    background-color: var(--sharp-green);
+    color: white;
+}
+
+::-moz-selection {
+    background-color: var(--sharp-green);
+    color: white;
+}
